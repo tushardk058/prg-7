@@ -1,4 +1,5 @@
 pipeline {
+
     agent any
 
     environment {
@@ -9,50 +10,31 @@ pipeline {
 
         stage('Clone Repository') {
             steps {
-                echo 'Repository cloned successfully'
+                echo 'Repository Cloned Successfully'
             }
         }
 
-        stage('Check Node Environment') {
+        stage('Check Docker') {
             steps {
-                sh 'node -v'
-                sh 'npm -v'
-            }
-        }
-
-        stage('Install Dependencies') {
-            steps {
-                sh 'npm install'
-            }
-        }
-
-        stage('Run Application') {
-            steps {
-                sh 'node app.js'
-            }
-        }
-
-        stage('Run Tests') {
-            steps {
-                sh 'npm test'
+                sh 'docker --version'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t prg-7 .'
+                sh 'docker build -t web-devops-app .'
             }
         }
 
         stage('Remove Existing Container') {
             steps {
-                sh 'docker rm -f ci-container || true'
+                sh 'docker rm -f web-container || true'
             }
         }
 
         stage('Run Docker Container') {
             steps {
-                sh 'docker run -d -p 3000:3000 --name ci-containers prg-7'
+                sh 'docker run -d -p 8080:80 --name web-container web-devops-app'
             }
         }
 
@@ -64,8 +46,9 @@ pipeline {
     }
 
     post {
+
         success {
-            echo 'CI/CD Pipeline Executed Successfully!'
+            echo 'Static Web DevOps Pipeline Executed Successfully!'
         }
 
         failure {
