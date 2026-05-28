@@ -1,0 +1,12 @@
+{
+    "name": "prg-7",
+    "version": "1.0.0",
+    "description": "CI/CD Node App using Jenkins and Docker",
+    "main": "app.js",
+    "scripts": {
+      "start": "node app.js",
+      "test": "node test.js"
+    },
+    "author": "Tushar",
+    "license": "ISC"
+  }
