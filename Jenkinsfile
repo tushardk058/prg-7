@@ -40,7 +40,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t ci-node-app .'
+                sh 'docker build -t prg-7 .'
             }
         }
 
@@ -52,7 +52,7 @@ pipeline {
 
         stage('Run Docker Container') {
             steps {
-                sh 'docker run -d -p 3000:3000 --name ci-container ci-node-app'
+                sh 'docker run -d -p 3000:3000 --name ci-containers prg-7'
             }
         }
 
